@@ -1,0 +1,58 @@
+{
+  description = "Framenix config";
+
+  inputs = {
+    nixpkgs.url = "nixpkgs/nixos-25.11";
+
+    home-manager = {
+      url = "github:nix-community/home-manager/release-25.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nix4nvchad = {
+      url = "github:nix-community/nix4nvchad";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      nix4nvchad,
+      spicetify-nix,
+      ...
+    }:
+    {
+      nixosConfigurations.framenix = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          ./configuration.nix
+          home-manager.nixosModules.home-manager
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              backupFileExtension = "backup";
+
+              extraSpecialArgs = {
+                inherit spicetify-nix;
+              };
+
+              sharedModules = [
+                nix4nvchad.homeManagerModule
+                spicetify-nix.homeManagerModules.spicetify
+              ];
+              users.kcpru = import ./home.nix;
+            };
+          }
+        ];
+      };
+    };
+}
