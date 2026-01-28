@@ -33,7 +33,7 @@
       nixosConfigurations.framenix = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
-          ./configuration.nix
+          ./hosts/framenix/configuration.nix
           home-manager.nixosModules.home-manager
           {
             home-manager = {
@@ -49,7 +49,7 @@
                 nix4nvchad.homeManagerModule
                 spicetify-nix.homeManagerModules.spicetify
               ];
-              users.kcpru = import ./home.nix;
+              users.kcpru = import ./home/kcpru.nix;
             };
           }
         ];
