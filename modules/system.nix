@@ -32,6 +32,8 @@
     python3
     python3Packages.pip
     nixfmt-rfc-style
+    brightnessctl
+    gvfs
   ];
 
   environment.sessionVariables = {
