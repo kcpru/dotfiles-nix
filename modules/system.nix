@@ -19,6 +19,11 @@
     builtins.elem (lib.getName pkg) [
       "spotify"
       "vscode"
+      "obsidian"
+      "steam"
+      "steam-original"
+      "steam-unwrapped"
+      "steam-run"
       "samsung-unified-linux-driver"
       "libfprint-2-tod1-goodix"
     ];
@@ -58,5 +63,14 @@
   ];
 
   programs.firefox.enable = true;
+  programs.steam = {
+    enable = true;
+    remotePlay.openFirewall = true;
+    dedicatedServer.openFirewall = true;
+    localNetworkGameTransfers.openFirewall = true;
+  };
   programs.zsh.enable = true;
+
+  hardware.opengl.enable = true;
+  hardware.opengl.driSupport32Bit = true;
 }

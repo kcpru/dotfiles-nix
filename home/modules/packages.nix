@@ -17,5 +17,6 @@
     gphoto2
     nautilus
     darktable
+    obsidian
   ];
 }
