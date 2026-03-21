@@ -24,6 +24,7 @@
       "steam-original"
       "steam-unwrapped"
       "steam-run"
+      "discord"
       "samsung-unified-linux-driver"
       "libfprint-2-tod1-goodix"
     ];
@@ -34,6 +35,8 @@
     alacritty
     kitty
     git
+    discord
+    webcord
     python3
     python3Packages.pip
     nixfmt-rfc-style
