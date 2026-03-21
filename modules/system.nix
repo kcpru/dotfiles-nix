@@ -15,23 +15,6 @@
   time.timeZone = "Europe/Warsaw";
 
   nixpkgs.config.allowUnfree = true;
-  nixpkgs.config.allowUnfreePredicate =
-    pkg:
-    builtins.elem (lib.getName pkg) [
-      "spotify"
-      "vscode"
-      "obsidian"
-      "steam"
-      "steam-original"
-      "steam-unwrapped"
-      "steam-run"
-      "discord"
-      "virtualbox"
-      "virtualbox-extpack"
-      "samsung-unified-linux-driver"
-      "libfprint-2-tod1-goodix"
-    ];
-
   environment.systemPackages = with pkgs; [
     vim
     wget
