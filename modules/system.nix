@@ -14,6 +14,7 @@
 
   time.timeZone = "Europe/Warsaw";
 
+  nixpkgs.config.allowUnfree = true;
   nixpkgs.config.allowUnfreePredicate =
     pkg:
     builtins.elem (lib.getName pkg) [
@@ -25,6 +26,8 @@
       "steam-unwrapped"
       "steam-run"
       "discord"
+      "virtualbox"
+      "virtualbox-extpack"
       "samsung-unified-linux-driver"
       "libfprint-2-tod1-goodix"
     ];
@@ -73,6 +76,9 @@
     localNetworkGameTransfers.openFirewall = true;
   };
   programs.zsh.enable = true;
+
+  virtualisation.virtualbox.host.enable = true;
+  virtualisation.virtualbox.host.enableExtensionPack = true;
 
   hardware.opengl.enable = true;
   hardware.opengl.driSupport32Bit = true;

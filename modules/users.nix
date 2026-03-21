@@ -6,6 +6,7 @@
     extraGroups = [
       "wheel"
       "docker"
+      "vboxusers"
     ];
     shell = pkgs.zsh;
     packages = with pkgs; [
