@@ -55,7 +55,11 @@
       xdg-desktop-portal-hyprland
       xdg-desktop-portal-gnome
     ];
-    config.common.default = [
+    config.gnome.default = [
+      "gnome"
+      "gtk"
+    ];
+    config.hyprland.default = [
       "hyprland"
       "gtk"
     ];

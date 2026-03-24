@@ -31,6 +31,9 @@
     brightnessctl
     gvfs
     android-tools
+    zenity
+    gtk3
+    gsettings-desktop-schemas
   ];
 
   environment.sessionVariables = {
@@ -38,6 +41,7 @@
     NIXOS_OZONE_WL = "1";
     # Helps with Chromium WebRTC capture through PipeWire (Teams in Chromium)
     CHROMIUM_FLAGS = "--enable-features=WebRTCPipeWireCapturer";
+    GTK_USE_PORTAL = "1";
 
     XKB_DEFAULT_LAYOUT = "pl";
     XKB_DEFAULT_VARIANT = "";
