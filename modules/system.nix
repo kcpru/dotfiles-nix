@@ -15,12 +15,14 @@
   time.timeZone = "Europe/Warsaw";
 
   nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.android_sdk.accept_license = true;
   environment.systemPackages = with pkgs; [
     vim
     wget
     alacritty
     kitty
     git
+    android-studio
     discord
     webcord
     python3
@@ -28,6 +30,7 @@
     nixfmt-rfc-style
     brightnessctl
     gvfs
+    android-tools
   ];
 
   environment.sessionVariables = {
