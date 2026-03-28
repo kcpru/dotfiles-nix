@@ -59,6 +59,11 @@
   ];
 
   programs.firefox.enable = true;
+  programs.dconf.enable = true;
+  programs.kdeconnect = {
+    enable = true;
+    package = pkgs.gnomeExtensions.gsconnect;
+  };
   programs.steam = {
     enable = true;
     remotePlay.openFirewall = true;
@@ -70,6 +75,6 @@
   virtualisation.virtualbox.host.enable = true;
   virtualisation.virtualbox.host.enableExtensionPack = true;
 
-  hardware.opengl.enable = true;
-  hardware.opengl.driSupport32Bit = true;
+  hardware.graphics.enable = true;
+  hardware.graphics.enable32Bit = true;
 }
