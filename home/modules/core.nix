@@ -13,6 +13,7 @@ let
         hash = "sha256-0nH4gt6QALFqfOeTsyd5ump52MJ9b3Aq9oEOvEfqrOg=";
       }
     } $out/share/icons/ModernXP
+    ln -s $out/share/icons/ModernXP $out/share/icons/ModernXP2
   '';
 
 in
@@ -29,9 +30,19 @@ in
     x11.enable = true;
   };
 
+  home.sessionVariables = {
+    XCURSOR_THEME = config.home.pointerCursor.name;
+    XCURSOR_SIZE = toString config.home.pointerCursor.size;
+    HYPRCURSOR_THEME = config.home.pointerCursor.name;
+    HYPRCURSOR_SIZE = toString config.home.pointerCursor.size;
+  };
+
+  dconf.settings = {
+    "org/gnome/desktop/interface" = {
+      cursor-theme = config.home.pointerCursor.name;
+      cursor-size = config.home.pointerCursor.size;
+    };
+  };
+
   wayland.windowManager.hyprland.systemd.enable = false;
-  wayland.windowManager.hyprland.settings.exec-once = [
-    "gsettings set org.gnome.desktop.interface cursor-theme '${config.home.pointerCursor.name}'"
-    "gsettings set org.gnome.desktop.interface cursor-size ${toString config.home.pointerCursor.size}"
-  ];
 }
