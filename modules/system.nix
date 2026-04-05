@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  inputs,
   ...
 }:
 
@@ -23,6 +24,7 @@
     kitty
     git
     android-studio
+    inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
     discord
     webcord
     python3
@@ -34,6 +36,17 @@
     zenity
     gtk3
     gsettings-desktop-schemas
+    grim
+    slurp
+    wl-clipboard
+    tesseract
+    imagemagick
+    zbar
+    curl
+    translate-shell
+    wl-screenrec
+    ffmpeg
+    gifski
   ];
 
   environment.sessionVariables = {

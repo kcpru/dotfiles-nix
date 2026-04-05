@@ -13,7 +13,6 @@
     packages = with pkgs; [
       tree
       cmatrix
-      quickshell
     ];
   };
 }
