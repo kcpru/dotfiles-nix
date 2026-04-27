@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }:
 
@@ -24,7 +23,15 @@
     kitty
     git
     android-studio
-    inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+    super-slicer
+    lutris
+    winetricks
+    wineWowPackages.stable
+    dxvk
+    vkd3d
+    vulkan-tools
+    gamemode
+    mangohud
     discord
     webcord
     python3
@@ -47,6 +54,7 @@
     wl-screenrec
     ffmpeg
     gifski
+    mpvpaper
   ];
 
   environment.sessionVariables = {
@@ -63,6 +71,7 @@
   console.keyMap = "pl2";
 
   fonts.packages = with pkgs; [
+    jetbrains-mono
     nerd-fonts.jetbrains-mono
   ];
 
