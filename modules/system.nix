@@ -32,6 +32,8 @@
     vulkan-tools
     gamemode
     mangohud
+    gemini-cli
+    claude-code
     discord
     webcord
     python3
@@ -84,7 +86,6 @@
   programs.dconf.enable = true;
   programs.kdeconnect = {
     enable = true;
-    package = pkgs.gnomeExtensions.gsconnect;
   };
   programs.steam = {
     enable = true;

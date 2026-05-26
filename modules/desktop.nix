@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   services.displayManager.ly = {
@@ -19,14 +19,8 @@
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
 
-  # Only GNOME Shell (no full GNOME app suite)
-  services.gnome.core-apps.enable = false;
-  services.gnome.core-developer-tools.enable = false;
-  services.gnome.games.enable = false;
-  environment.gnome.excludePackages = with pkgs; [
-    gnome-tour
-    gnome-user-docs
-  ];
+  services.displayManager.sddm.enable = false;
+  services.desktopManager.plasma6.enable = true;
 
   services.xserver = {
     enable = true;
@@ -46,17 +40,24 @@
     xwayland.enable = true;
   };
 
+  programs.ssh.askPassword = lib.mkForce "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
+
   # Wayland screen sharing (Chromium/Teams) via PipeWire + xdg-desktop-portal
   xdg.portal = {
     enable = true;
     xdgOpenUsePortal = true;
-    extraPortals = with pkgs; [
-      xdg-desktop-portal-gtk
-      xdg-desktop-portal-hyprland
-      xdg-desktop-portal-gnome
+    extraPortals = [
+      pkgs.xdg-desktop-portal-gtk
+      pkgs.xdg-desktop-portal-hyprland
+      pkgs.kdePackages.xdg-desktop-portal-kde
+      pkgs.xdg-desktop-portal-gnome
     ];
     config.gnome.default = [
       "gnome"
+      "gtk"
+    ];
+    config.plasma.default = [
+      "kde"
       "gtk"
     ];
     config.hyprland.default = [

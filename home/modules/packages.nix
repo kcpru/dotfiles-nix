@@ -12,6 +12,7 @@
     tldr
     #quickshell
     vscode
+    inkscape
     chromium
     gimp
     gphoto2
