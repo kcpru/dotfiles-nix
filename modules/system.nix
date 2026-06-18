@@ -34,6 +34,10 @@
     mangohud
     gemini-cli
     claude-code
+    libreoffice-qt
+    hunspell
+    hunspellDicts.pl_PL
+    hunspellDicts.en_US
     discord
     webcord
     python3
@@ -73,6 +77,7 @@
   console.keyMap = "pl2";
 
   fonts.packages = with pkgs; [
+    corefonts
     jetbrains-mono
     nerd-fonts.jetbrains-mono
   ];
