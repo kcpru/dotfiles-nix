@@ -33,8 +33,12 @@
       };
     };
 
-    # System monitors & info (managed via HM so Stylix applies your #0f111a theme)
+    # System monitors, terminals & apps (managed via HM so Stylix applies your #0f111a theme)
     btop.enable = true;
     fastfetch.enable = true;
+    kitty.enable = true;
+    wofi.enable = true;
+    mangohud.enable = true;
+    anki.enable = true;
   };
 }

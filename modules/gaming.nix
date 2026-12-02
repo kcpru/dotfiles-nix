@@ -19,7 +19,6 @@
     dxvk
     vkd3d
     vulkan-tools
-    mangohud
     protonup-qt
   ];
 }

@@ -49,8 +49,6 @@
     };
 
     targets = {
-      # Keep Spicetify managed by home/programs/spicetify.nix
-      spicetify.enable = false;
       # Avoid unnecessary GNOME theme builds (GNOME is uninstalled)
       gnome.enable = false;
       # Avoid overlaying gtksourceview4 (which forces a full source rebuild of Inkscape)

@@ -4,7 +4,6 @@
 {
   home.packages = with pkgs; [
     # --- Terminals & Editors / IDEs ---
-    kitty
     neovide
     vscode
     antigravity-ide-fhs
@@ -26,7 +25,6 @@
 
     # --- Productivity, Notes & Office ---
     obsidian
-    anki
     libreoffice-qt
     hunspell
     hunspellDicts.pl_PL
@@ -51,7 +49,6 @@
 
     # --- Hyprland / Wayland Launchers & Utilities ---
     tofi
-    wofi
     grim
     slurp
     wl-clipboard

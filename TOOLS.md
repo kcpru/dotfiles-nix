@@ -77,11 +77,9 @@ A concise cheat sheet covering the tools and system features configured in this 
 
 ### `stylix` — Unified `#0f111a` (Deep Ocean) Theme
 - **Config:** `modules/desktop/stylix.nix` (palette, fonts, terminal opacity) + `home/desktop/stylix.nix` (target overrides)
-- **Themed automatically:** Alacritty (colors, font, and `opacity = 0.5`), GTK, Plymouth boot splash, `yazi`, `btop`, `bat`, `fzf`, `starship`, `lazygit`, and other supported targets.
+- **Themed automatically:** Spotify (`spicetify`), KDE Plasma 6 & Qt apps (`kde`), GTK apps, Alacritty & Kitty (colors, font, and `opacity = 0.5`), Chromium, Plymouth boot splash, GRUB (32px HiDPI), MangoHud, Wofi, Anki, `yazi`, `btop`, `bat`, `fzf`, `starship`, `lazygit`.
 - **Excluded targets (managed separately without conflicts):**
   - `nvchad` — `kanagawa` theme in `home/programs/nvchad.nix`.
-  - `spicetify` — `catppuccin mocha` in `home/programs/spicetify.nix`.
-  - `kde` / `qt` — managed natively by KDE Plasma 6 / `plasma-manager`.
 
 ### Declarative Firefox
 - **Config:** `modules/desktop/firefox.nix`
