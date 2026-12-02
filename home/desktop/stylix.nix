@@ -13,4 +13,12 @@
     # Avoid unnecessary GNOME shell theme build
     gnome.enable = false;
   };
+
+  # KDE's kde-gtk-config rewrites GTK rc/settings files on login; force-overwrite
+  # them during Home Manager activation so .backup collisions never fail rebuilds.
+  gtk.gtk2.force = true;
+  xdg.configFile = {
+    "gtk-3.0/settings.ini".force = true;
+    "gtk-4.0/settings.ini".force = true;
+  };
 }
