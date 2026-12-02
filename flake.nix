@@ -1,5 +1,5 @@
 {
-  description = "Framenix config";
+  description = "Framenix NixOS + Home Manager configuration";
 
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-unstable";
@@ -35,9 +35,15 @@
       caelestia-shell,
       ...
     }:
+    let
+      system = "x86_64-linux";
+    in
     {
+      # Format all .nix files via `nix fmt`
+      formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
+
       nixosConfigurations.framenix = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
+        inherit system;
         specialArgs = {
           inherit inputs;
         };
@@ -59,6 +65,7 @@
                 spicetify-nix.homeManagerModules.spicetify
                 caelestia-shell.homeManagerModules.default
               ];
+
               users.kcpru = import ./home/kcpru.nix;
             };
           }

@@ -1,14 +1,16 @@
+# Home Manager entry point for user kcpru
 { ... }:
 
 {
   imports = [
-    ./modules/core.nix
-    ./modules/programs.nix
-    ./modules/files.nix
-    ./modules/zsh.nix
-    ./modules/packages.nix
-    ./modules/nvchad.nix
-    ./modules/alacritty.nix
-    ./modules/caelestia.nix
+    ./desktop
+    ./programs
+    ./packages.nix
   ];
+
+  home = {
+    username = "kcpru";
+    homeDirectory = "/home/kcpru";
+    stateVersion = "25.11";
+  };
 }

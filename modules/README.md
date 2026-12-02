@@ -1,0 +1,15 @@
+# modules/
+
+System-level NixOS modules (require root, apply machine-wide).
+
+## Structure & what goes here
+- `core/` — foundational system setup: bootloader, timezone/keyboard layout, Nix & nixpkgs settings, NetworkManager & firewall, PAM/security, and user accounts.
+- `desktop/` — system-wide graphical stack: display manager (`ly`), session registration (Hyprland + UWSM, Plasma 6), XDG portals, system fonts, and global Wayland variables.
+- `hardware/` — device support and drivers: GPU (`hardware.graphics`), audio (PipeWire), Bluetooth, fingerprint reader, power management, and printing (CUPS).
+- `services/` — system daemons and virtualization: Docker, OpenSSH, VirtualBox.
+- `gaming.nix` — Steam, Gamescope, Wine/DXVK/VKD3D, Lutris, Gamemode, MangoHud.
+- `packages.nix` — minimal system-wide CLI tools (available even to root/recovery) and Firefox.
+
+## What does NOT go here
+- Personal desktop apps, editor configs, shell aliases, or dotfiles in `~/.config` (put in `home/`).
+

@@ -1,22 +1,21 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+# Host configuration for framenix
+{ ... }:
 
 {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/system.nix
-    ../../modules/networking.nix
-    ../../modules/users.nix
-    ../../modules/desktop.nix
-    ../../modules/services.nix
-    ../../modules/security.nix
+
+    # System modules
+    ../../modules/core
+    ../../modules/desktop
+    ../../modules/hardware
+    ../../modules/services
+    ../../modules/gaming.nix
+    ../../modules/packages.nix
   ];
 
   networking.hostName = "framenix";
 
-  system.stateVersion = "25.11"; # Did you read the comment?
+  # Do not change after initial installation unless following NixOS upgrade notes
+  system.stateVersion = "25.11";
 }
