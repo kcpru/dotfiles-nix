@@ -57,6 +57,8 @@
       gtksourceview.enable = false;
       # KDE Plasma 6 manages its own Qt platform theme
       qt.enable = false;
+      # Custom HiDPI GRUB theme in modules/core/boot.nix uses Stylix colors at 32px
+      grub.enable = false;
     };
   };
 }
