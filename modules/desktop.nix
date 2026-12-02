@@ -2,7 +2,7 @@
 
 {
   services.displayManager.ly = {
-    enable = false;
+    enable = true;
     settings = {
       clear_password = true;
       vi_mode = true;
@@ -15,9 +15,6 @@
       animation = "matrix";
     };
   };
-
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
 
   services.displayManager.sddm.enable = false;
   services.desktopManager.plasma6.enable = true;
@@ -54,11 +51,6 @@
       pkgs.xdg-desktop-portal-gtk
       pkgs.xdg-desktop-portal-hyprland
       pkgs.kdePackages.xdg-desktop-portal-kde
-      pkgs.xdg-desktop-portal-gnome
-    ];
-    config.gnome.default = [
-      "gnome"
-      "gtk"
     ];
     config.plasma.default = [
       "kde"

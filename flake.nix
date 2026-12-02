@@ -18,6 +18,11 @@
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    caelestia-shell = {
+      url = "github:caelestia-dots/shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -27,6 +32,7 @@
       home-manager,
       nix4nvchad,
       spicetify-nix,
+      caelestia-shell,
       ...
     }:
     {
@@ -51,6 +57,7 @@
               sharedModules = [
                 nix4nvchad.homeManagerModules.default
                 spicetify-nix.homeManagerModules.spicetify
+                caelestia-shell.homeManagerModules.default
               ];
               users.kcpru = import ./home/kcpru.nix;
             };

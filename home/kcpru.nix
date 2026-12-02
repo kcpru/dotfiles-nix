@@ -9,5 +9,6 @@
     ./modules/packages.nix
     ./modules/nvchad.nix
     ./modules/alacritty.nix
+    ./modules/caelestia.nix
   ];
 }

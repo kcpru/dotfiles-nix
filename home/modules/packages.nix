@@ -16,7 +16,6 @@
     chromium
     gimp
     gphoto2
-    nautilus
     darktable
     obsidian
     vlc

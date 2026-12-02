@@ -62,7 +62,6 @@
     gifski
     mpvpaper
     stremio-linux-shell
-    gnome-network-displays
     qbittorrent
     freecad
   ];
