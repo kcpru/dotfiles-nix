@@ -60,7 +60,9 @@
     translate-shell
     zenity
 
-    # --- CLI & Terminal Fun ---
+    # --- CLI, System Monitoring & Terminal Fun ---
+    btop
+    nvtopPackages.amd
     tree
     tldr
     cbonsai

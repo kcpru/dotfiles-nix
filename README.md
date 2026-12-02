@@ -31,8 +31,8 @@ framenix/
 
 | Alias | Polecenie | Opis |
 | :--- | :--- | :--- |
-| `update` | `sudo nixos-rebuild switch --flake ~/framenix#framenix` | Zbuduj i aktywuj nową konfigurację |
-| `preview` | `sudo nixos-rebuild test --flake ~/framenix#framenix` | Przetestuj bez zapisu do bootloadera |
+| `update` | `nh os switch` | Zbuduj i aktywuj nową konfigurację (z diffem pakietów) |
+| `preview` | `nh os test` | Przetestuj bez zapisu do bootloadera |
 | `check` | `nix flake check ~/framenix` | Sprawdź poprawność flake'a |
 | `fmt` | `nix fmt ~/framenix` | Sformatuj wszystkie pliki `.nix` (`nixfmt`) |
 

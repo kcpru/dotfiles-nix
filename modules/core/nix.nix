@@ -1,25 +1,34 @@
-# Nix daemon features, store optimization, garbage collection, and nixpkgs policies
-{ ... }:
+# Nix daemon features, nh helper, nix-ld compatibility, and nixpkgs policies
+{ pkgs, ... }:
 
 {
-  nix = {
-    settings = {
-      experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
-      auto-optimise-store = true;
-    };
-
-    gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 14d";
-    };
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    auto-optimise-store = true;
   };
 
   nixpkgs.config = {
     allowUnfree = true;
     android_sdk.accept_license = true;
   };
+
+  # Better NixOS rebuilds (diff + nom progress) and scheduled garbage collection
+  programs.nh = {
+    enable = true;
+    flake = "/home/kcpru/framenix";
+    clean = {
+      enable = true;
+      extraArgs = "--keep-since 14d --keep 5";
+    };
+  };
+
+  # Run unpatched dynamically linked binaries (Android Studio, VS Code extensions, npm/pip tools)
+  programs.nix-ld.enable = true;
+
+  environment.systemPackages = with pkgs; [
+    nix-output-monitor
+  ];
 }

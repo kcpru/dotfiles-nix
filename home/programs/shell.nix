@@ -1,4 +1,4 @@
-# Interactive shell (Zsh + Oh-My-Zsh + Starship) and core CLI tools
+# Interactive shell (Zsh + Oh-My-Zsh + Starship), Git + Delta, direnv, fzf, zoxide
 { lib, pkgs, ... }:
 
 let
@@ -13,7 +13,43 @@ in
   home.file.".zsh/plugins/zsh-completions".source = zshCompletions;
 
   programs = {
-    git.enable = true;
+    git = {
+      enable = true;
+      settings = {
+        user = {
+          name = "Casper Locksmith";
+          email = "kcpru@proton.me";
+        };
+        init.defaultBranch = "main";
+        pull.rebase = true;
+      };
+    };
+
+    delta = {
+      enable = true;
+      enableGitIntegration = true;
+      options = {
+        navigate = true;
+        side-by-side = true;
+      };
+    };
+
+    direnv = {
+      enable = true;
+      enableZshIntegration = true;
+      nix-direnv.enable = true;
+    };
+
+    fzf = {
+      enable = true;
+      enableZshIntegration = true;
+    };
+
+    zoxide = {
+      enable = true;
+      enableZshIntegration = true;
+    };
+
     eza.enable = true;
     bat.enable = true;
 
@@ -40,15 +76,6 @@ in
           file = "share/zsh-vi-mode/zsh-vi-mode.plugin.zsh";
         }
         {
-          name = "zsh-z";
-          src = pkgs.fetchFromGitHub {
-            owner = "agkozak";
-            repo = "zsh-z";
-            rev = "master";
-            sha256 = "sha256-C79eSOaWNHSJiUGmHzu9d0zO0NdW+dktK21a2niPZm0=";
-          };
-        }
-        {
           name = "zsh-you-should-use";
           src = pkgs.fetchFromGitHub {
             owner = "MichaelAquilina";
@@ -64,10 +91,10 @@ in
       '';
 
       shellAliases = {
-        # NixOS / Flake shortcuts
+        # NixOS / Flake shortcuts (nh uses NH_FLAKE=/home/kcpru/framenix)
         edit = "sudo -e";
-        update = "sudo nixos-rebuild switch --flake ~/framenix#framenix";
-        preview = "sudo nixos-rebuild test --flake ~/framenix#framenix";
+        update = "nh os switch";
+        preview = "nh os test";
         check = "nix flake check ~/framenix";
         fmt = "nix fmt ~/framenix";
 
