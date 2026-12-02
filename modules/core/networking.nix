@@ -22,9 +22,24 @@
     };
   };
 
+  # LocalSend (AirDrop-like local Wi-Fi file sharing, opens TCP/UDP 53317)
+  programs.localsend = {
+    enable = true;
+    openFirewall = true;
+  };
+
   networking.firewall = {
-    # Spotify local discovery
-    allowedTCPPorts = [ 57621 ];
+    # Spotify local discovery (57621) + Syncthing sync protocol (22000)
+    allowedTCPPorts = [
+      57621
+      22000
+    ];
+
+    # Syncthing QUIC (22000) + local discovery broadcast (21027)
+    allowedUDPPorts = [
+      22000
+      21027
+    ];
 
     # KDE Connect
     allowedTCPPortRanges = [

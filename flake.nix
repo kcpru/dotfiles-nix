@@ -24,6 +24,22 @@
       url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    stylix = {
+      url = "github:nix-community/stylix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
   };
 
   outputs =
@@ -35,6 +51,9 @@
       nix4nvchad,
       spicetify-nix,
       caelestia-shell,
+      stylix,
+      nix-index-database,
+      plasma-manager,
       ...
     }:
     let
@@ -51,6 +70,8 @@
         };
         modules = [
           nixos-hardware.nixosModules.framework-13-7040-amd
+          stylix.nixosModules.stylix
+          nix-index-database.nixosModules.nix-index
           ./hosts/framenix/configuration.nix
           home-manager.nixosModules.home-manager
           {
@@ -67,6 +88,7 @@
                 nix4nvchad.homeManagerModules.default
                 spicetify-nix.homeManagerModules.spicetify
                 caelestia-shell.homeManagerModules.default
+                plasma-manager.homeModules.plasma-manager
               ];
 
               users.kcpru = import ./home/kcpru.nix;

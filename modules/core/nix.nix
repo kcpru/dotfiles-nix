@@ -28,6 +28,9 @@
   # Run unpatched dynamically linked binaries (Android Studio, VS Code extensions, npm/pip tools)
   programs.nix-ld.enable = true;
 
+  # Pre-built nixpkgs file index + `, <cmd>` runner (`nix-index-database`)
+  programs.nix-index-database.comma.enable = true;
+
   environment.systemPackages = with pkgs; [
     nix-output-monitor
   ];

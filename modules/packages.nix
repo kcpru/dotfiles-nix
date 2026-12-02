@@ -1,9 +1,7 @@
-# Core system-wide utilities and browser
+# Core system-wide utilities
 { pkgs, ... }:
 
 {
-  programs.firefox.enable = true;
-
   environment.systemPackages = with pkgs; [
     # Basic CLI tools (also available to root / recovery)
     vim

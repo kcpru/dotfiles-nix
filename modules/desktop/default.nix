@@ -4,8 +4,10 @@
 {
   imports = [
     ./display-manager.nix
+    ./firefox.nix
     ./hyprland.nix
     ./plasma.nix
+    ./stylix.nix
   ];
 
   # X11 server & keyboard repeat rate

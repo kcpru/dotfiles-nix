@@ -1,4 +1,4 @@
-# Alacritty terminal emulator configuration
+# Alacritty terminal emulator (exact 16-color Material Deep Ocean #0f111a palette)
 { ... }:
 
 {
@@ -16,19 +16,36 @@
 
       colors = {
         primary = {
-          background = "0x0f111a";
-          foreground = "0xD8DEE9";
+          background = "#0f111a";
+          foreground = "#a6accd";
         };
-        cursor.cursor = "0xD8DEE9";
+        cursor = {
+          text = "CellBackground";
+          cursor = "#a6accd";
+        };
+        selection = {
+          text = "#0f111a";
+          background = "#a6accd";
+        };
         normal = {
-          black = "0x4C566A";
-          red = "0xBF616A";
-          green = "0xA3BE8C";
-          yellow = "0xEBCB8B";
-          blue = "0x81A1C1";
-          magenta = "0xB48EAD";
-          cyan = "0x88C0D0";
-          white = "0xE5E9F0";
+          black = "#1a1c25";
+          red = "#f07178";
+          green = "#c3e88d";
+          yellow = "#ffcb6b";
+          blue = "#82aaff";
+          magenta = "#c792ea";
+          cyan = "#89ddff";
+          white = "#a6accd";
+        };
+        bright = {
+          black = "#3b3e4c";
+          red = "#ff8b92";
+          green = "#ddffa7";
+          yellow = "#ffe585";
+          blue = "#9cc4ff";
+          magenta = "#e1acff";
+          cyan = "#a3f7ff";
+          white = "#ffffff";
         };
       };
 

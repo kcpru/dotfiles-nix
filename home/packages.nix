@@ -10,12 +10,13 @@
     antigravity-ide-fhs
     android-studio
 
-    # --- Development & Toolchains ---
+    # --- Development, Containers & Toolchains ---
     gcc
     nodejs
     python3
     python3Packages.pip
     android-tools
+    distrobox
 
     # --- Browsers, Communication & Internet ---
     chromium
@@ -61,7 +62,6 @@
     zenity
 
     # --- CLI, System Monitoring & Terminal Fun ---
-    btop
     nvtopPackages.amd
     tree
     tldr

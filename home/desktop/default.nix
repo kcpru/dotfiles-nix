@@ -6,5 +6,7 @@
     ./caelestia.nix
     ./cursor.nix
     ./hyprland.nix
+    ./plasma.nix
+    ./stylix.nix
   ];
 }
