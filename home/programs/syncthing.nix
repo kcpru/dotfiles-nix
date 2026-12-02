@@ -4,4 +4,3 @@
 {
   services.syncthing.enable = true;
 }
-

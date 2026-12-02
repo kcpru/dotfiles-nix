@@ -22,6 +22,7 @@ in
         };
         init.defaultBranch = "main";
         pull.rebase = true;
+        push.autoSetupRemote = true;
       };
     };
 
@@ -43,6 +44,8 @@ in
     fzf = {
       enable = true;
       enableZshIntegration = true;
+      # Let Atuin own Ctrl+R while fzf keeps Ctrl+T (files) and Alt+C (cd)
+      historyWidget.command = "";
     };
 
     zoxide = {
@@ -91,10 +94,10 @@ in
       '';
 
       shellAliases = {
-        # NixOS / Flake shortcuts (nh uses NH_FLAKE=/home/kcpru/framenix)
+        # NixOS / Flake shortcuts
         edit = "sudo -e";
-        update = "nh os switch";
-        preview = "nh os test";
+        update = "nh os switch ~/framenix";
+        preview = "nh os test ~/framenix";
         check = "nix flake check ~/framenix";
         fmt = "nix fmt ~/framenix";
 

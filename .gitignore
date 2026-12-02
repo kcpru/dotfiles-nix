@@ -1,0 +1,10 @@
+# Nix build results & direnv cache
+result
+result-*
+.direnv/
+
+# Editor / Home Manager backups
+*.backup
+*.swp
+*~
+

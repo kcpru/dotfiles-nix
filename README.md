@@ -1,41 +1,42 @@
 # framenix
 
-Deklaratywna konfiguracja **NixOS (unstable) + Home Manager** dla hosta `framenix`.
+Declarative **NixOS (unstable) + Home Manager** configuration for host `framenix` (Framework Laptop 13 AMD Ryzen 7040 + RX 6600 XT eGPU).
 
-## Struktura repozytorium
+For a complete usage cheat sheet covering installed tools (`yazi`, `lazygit`, `atuin`, `comma`, `direnv`, `stylix`, `syncthing`, `localsend`, `distrobox`, `plasma-manager`, `spicetify`, eGPU, `fprint-reset`), see **[TOOLS.md](./TOOLS.md)**.
+
+## Repository Structure
 
 ```text
 framenix/
-├── flake.nix                         # Wejście flake'a (inputs, nixosConfigurations, formatter)
+├── flake.nix                         # Flake entry point (inputs, nixosConfigurations, formatter)
 ├── hosts/framenix/
-│   ├── configuration.nix             # Składa moduły systemowe dla hosta
-│   └── hardware-configuration.nix    # Konfiguracja sprzętowa wygenerowana przez NixOS
-├── modules/                          # Moduły systemowe NixOS
-│   ├── core/                         # boot, locale, nix, networking, security, users
-│   ├── desktop/                      # ly, Hyprland (UWSM), Plasma 6, portale XDG, fonty
-│   ├── hardware/                     # audio (PipeWire), bluetooth, fingerprint, GPU, power, printing
+│   ├── configuration.nix             # Composes system modules for this host
+│   └── hardware-configuration.nix    # Auto-generated NixOS hardware configuration
+├── modules/                          # System-level NixOS modules
+│   ├── core/                         # boot, locale, nix, networking, performance, security, users
+│   ├── desktop/                      # ly, Hyprland (UWSM), Plasma 6, Stylix, Firefox, XDG portals, fonts
+│   ├── hardware/                     # audio (PipeWire + DSP), bluetooth, eGPU, fingerprint, GPU, power, printing, bolt
 │   ├── services/                     # Docker (rootless), OpenSSH, VirtualBox
-│   ├── gaming.nix                    # Steam, Gamescope, Lutris, Wine/DXVK/VKD3D, MangoHud
-│   └── packages.nix                  # Podstawowe narzędzia systemowe i Firefox
-├── home/                             # Moduły Home Manager (użytkownik kcpru)
-│   ├── kcpru.nix                     # Punkt wejścia użytkownika
-│   ├── desktop/                      # kursor (ModernXP2), pliki Hyprland/Tofi, Caelestia shell
-│   ├── programs/                     # Alacritty, NvChad, Zsh+Starship, Spicetify
-│   └── packages.nix                  # Aplikacje użytkownika pogrupowane tematycznie
-└── config/                           # Surowe pliki konfiguracyjne linkowane do ~/.config
+│   ├── gaming.nix                    # Steam, Gamescope, Gamemode, Lutris, Wine/DXVK/VKD3D, MangoHud, ProtonUp-Qt
+│   └── packages.nix                  # Minimal core system utilities
+├── home/                             # Home Manager modules (user kcpru)
+│   ├── kcpru.nix                     # User entry point
+│   ├── desktop/                      # cursor (ModernXP2), Hyprland/Tofi configs, Caelestia, plasma-manager, Stylix
+│   ├── programs/                     # Alacritty, NvChad, Zsh+Starship+Git/Delta, TUI tools, Syncthing, Spicetify
+│   └── packages.nix                  # Categorized user applications
+└── config/                           # Raw config files symlinked to ~/.config
     ├── hypr/                         # Hyprland + Hyprpaper
-    └── tofi/                         # Konfiguracja launchera Tofi
+    └── tofi/                         # Tofi launcher themes
 ```
 
-## Przydatne polecenia (aliasy Zsh)
+## Useful Commands (Zsh Aliases)
 
-| Alias | Polecenie | Opis |
+| Alias | Command | Description |
 | :--- | :--- | :--- |
-| `update` | `nh os switch` | Zbuduj i aktywuj nową konfigurację (z diffem pakietów) |
-| `preview` | `nh os test` | Przetestuj bez zapisu do bootloadera |
-| `check` | `nix flake check ~/framenix` | Sprawdź poprawność flake'a |
-| `fmt` | `nix fmt ~/framenix` | Sformatuj wszystkie pliki `.nix` (`nixfmt`) |
+| `update` | `nh os switch` | Build and activate the new configuration (with package diff) |
+| `preview` | `nh os test` | Test the configuration without adding a bootloader entry |
+| `check` | `nix flake check ~/framenix` | Validate the flake |
+| `fmt` | `nix fmt ~/framenix` | Format all `.nix` files (`nixfmt-tree`) |
 
 > [!NOTE]
-> Ponieważ repozytorium korzysta z Nix flakes, każdy nowo utworzony plik musi być dodany do gita (`git add` lub `git add -N`), aby Nix go uwzględnił podczas budowania.
-
+> Because this repository uses Nix flakes, every newly created file must be tracked by Git (`git add` or `git add -N`) before Nix will include it in builds.

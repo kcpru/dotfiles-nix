@@ -38,4 +38,3 @@
     fastfetch.enable = true;
   };
 }
-
