@@ -1,4 +1,4 @@
-# Bootloader configuration (UEFI systemd-boot)
+# Bootloader configuration (UEFI systemd-boot) and /tmp cleanup
 { ... }:
 
 {
@@ -9,4 +9,6 @@
     };
     efi.canTouchEfiVariables = true;
   };
+
+  boot.tmp.cleanOnBoot = true;
 }

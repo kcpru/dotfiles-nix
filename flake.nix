@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-unstable";
+    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
     home-manager = {
       url = "github:nix-community/home-manager/master";
@@ -29,6 +30,7 @@
     inputs@{
       self,
       nixpkgs,
+      nixos-hardware,
       home-manager,
       nix4nvchad,
       spicetify-nix,
@@ -48,6 +50,7 @@
           inherit inputs;
         };
         modules = [
+          nixos-hardware.nixosModules.framework-13-7040-amd
           ./hosts/framenix/configuration.nix
           home-manager.nixosModules.home-manager
           {

@@ -10,6 +10,7 @@
   };
 
   programs.gamescope.enable = true;
+  programs.gamemode.enable = true;
 
   environment.systemPackages = with pkgs; [
     lutris
@@ -18,7 +19,6 @@
     dxvk
     vkd3d
     vulkan-tools
-    gamemode
     mangohud
   ];
 }

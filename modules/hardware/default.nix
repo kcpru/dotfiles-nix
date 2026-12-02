@@ -9,5 +9,6 @@
     ./graphics.nix
     ./power.nix
     ./printing.nix
+    ./thunderbolt.nix
   ];
 }

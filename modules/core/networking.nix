@@ -2,7 +2,11 @@
 { ... }:
 
 {
-  networking.networkmanager.enable = true;
+  networking.networkmanager = {
+    enable = true;
+    # Disable aggressive Wi-Fi powersaving (fixes lag/drops on AMD RZ616 / MT7922)
+    wifi.powersave = false;
+  };
 
   networking.firewall = {
     # Spotify local discovery
