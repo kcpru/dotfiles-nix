@@ -5,6 +5,11 @@
   services.displayManager.ly = {
     enable = true;
     settings = {
+      box_title = "framenix";
+      initial_info_text = "eGPU: plug before login, logout to unplug";
+      battery_id = "BAT1";
+      input_len = 42;
+
       clear_password = true;
       vi_mode = true;
       bigclock = "en";

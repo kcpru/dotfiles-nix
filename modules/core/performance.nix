@@ -23,4 +23,3 @@
     rulesProvider = pkgs.ananicy-rules-cachyos;
   };
 }
-

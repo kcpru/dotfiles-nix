@@ -5,6 +5,7 @@
   imports = [
     ./audio.nix
     ./bluetooth.nix
+    ./egpu.nix
     ./fingerprint.nix
     ./graphics.nix
     ./power.nix
