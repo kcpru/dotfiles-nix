@@ -40,6 +40,10 @@
     xwayland.enable = true;
   };
 
+  programs.gamescope = {
+    enable = true;
+  };
+
   programs.ssh.askPassword = lib.mkForce "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
 
   # Wayland screen sharing (Chromium/Teams) via PipeWire + xdg-desktop-portal

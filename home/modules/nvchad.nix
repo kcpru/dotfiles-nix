@@ -10,8 +10,8 @@
       tree-sitter
       git
 
-      nodePackages.typescript-language-server
-      nodePackages.vscode-langservers-extracted
+      typescript-language-server
+      vscode-langservers-extracted
       nil
       nixpkgs-fmt
       lua-language-server

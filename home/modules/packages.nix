@@ -19,5 +19,6 @@
     nautilus
     darktable
     obsidian
+    vlc
   ];
 }

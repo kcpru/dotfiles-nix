@@ -23,8 +23,9 @@
     kitty
     git
     android-studio
-    super-slicer
+    orca-slicer
     lutris
+    obs-studio
     winetricks
     wineWowPackages.stable
     dxvk
@@ -32,8 +33,7 @@
     vulkan-tools
     gamemode
     mangohud
-    gemini-cli
-    claude-code
+    antigravity-fhs
     libreoffice-qt
     hunspell
     hunspellDicts.pl_PL
@@ -61,6 +61,10 @@
     ffmpeg
     gifski
     mpvpaper
+    stremio-linux-shell
+    gnome-network-displays
+    qbittorrent
+    freecad
   ];
 
   environment.sessionVariables = {
