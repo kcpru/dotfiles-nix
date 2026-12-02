@@ -12,9 +12,17 @@
       settings.theme.enableGtk = false;
     };
 
-    settings.border = {
-      thickness = 0;
-      rounding = 0;
+    settings = {
+      appearance.transparency = {
+        enabled = true;
+        base = 0.85;
+        layers = 0.4;
+      };
+
+      border = {
+        thickness = 0;
+        rounding = 0;
+      };
     };
   };
 
