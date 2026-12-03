@@ -5,6 +5,23 @@
 ---- MONITORS ----
 ------------------
 
+-- External 4K 144 Hz monitor (ASUS ROG PG32UQX via eGPU, matched by description)
+hl.monitor({
+    output   = "desc:ASUSTek COMPUTER INC ROG PG32UQX #GTIYMxgwAAxW",
+    mode     = "3840x2160@144",
+    position = "0x0",
+    scale    = 1.5,
+})
+
+-- Framework 13 built-in 2.8K display (placed to the right of the 4K monitor)
+hl.monitor({
+    output   = "eDP-1",
+    mode     = "2880x1920@120",
+    position = "auto-right",
+    scale    = 2,
+})
+
+-- Fallback for any other monitor
 hl.monitor({
     output   = "",
     mode     = "preferred",
@@ -94,6 +111,7 @@ hl.config({
     misc = {
         force_default_wallpaper = -1,
         disable_hyprland_logo   = false,
+        vrr                     = 2, -- Fullscreen VRR on VRR-capable monitors
     },
 
     input = {
