@@ -4,6 +4,7 @@
 {
   imports = [
     ./alacritty.nix
+    ./antigravity.nix
     ./nvchad.nix
     ./shell.nix
     ./spicetify.nix
