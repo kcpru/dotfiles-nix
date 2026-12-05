@@ -46,11 +46,11 @@ let
       '';
 in
 {
-  home.file.".antigravity/extensions/stylix.stylix-0.0.0".source = stylixExt;
+  home.file.".antigravity-ide/extensions/stylix.stylix-0.0.0".source = stylixExt;
 
-  # Ensure Antigravity's extensions.json registry lists the Stylix theme extension
+  # Ensure Antigravity IDE's extensions.json registry lists the Stylix theme extension
   home.activation.registerAntigravityStylix = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    extDir="$HOME/.antigravity/extensions"
+    extDir="$HOME/.antigravity-ide/extensions"
     regFile="$extDir/extensions.json"
     extPath="$extDir/stylix.stylix-0.0.0"
 
