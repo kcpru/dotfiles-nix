@@ -138,6 +138,13 @@ hl.layer_rule({
     blur_popups = true,
 })
 
+-- Translucent Antigravity IDE, VS Code, and Spotify windows so Hyprland blur shows through
+hl.window_rule({
+    name    = "translucent-apps",
+    match   = { class = "^(antigravity-ide|[Cc]ode(-url-handler)?|[Ss]potify)$" },
+    opacity = 0.9,
+})
+
 -- Animation curves & leaves
 hl.curve("easeOutQuint",   { type = "bezier", points = { { 0.23, 1 },    { 0.32, 1 } } })
 hl.curve("easeInOutCubic", { type = "bezier", points = { { 0.65, 0.05 }, { 0.36, 1 } } })
