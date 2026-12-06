@@ -67,9 +67,22 @@ A concise cheat sheet covering the tools and system features configured in this 
 ### `btop`, `nvtop`, `fastfetch` — System & GPU Monitoring
 - **Config:** `home/programs/terminal-tools.nix` & `home/packages.nix`
 - **Usage:**
-  - `btop` — CPU, RAM/zram, disk, and network monitor (themed in your `#0f111a` palette).
+  - `btop` — CPU, RAM/zram, disk, and network monitor (themed by Stylix).
   - `nvtop` — live load, temperature, and VRAM monitor **separately for Radeon 760M (iGPU) and RX 6600 XT (eGPU)**.
   - `fastfetch` — fast hardware and OS summary.
+
+### Additional CLI, Terminal & Media Utilities
+- **Config:** `home/programs/terminal-tools.nix` (`zellij`, `zathura`, `mpv`) & `home/packages.nix`
+- **Usage:**
+  - `zellij` — terminal multiplexer with built-in bottom keybind bar (themed by Stylix).
+  - `ripgrep` (`rg <pattern>`) — fast recursive code/text search respecting `.gitignore`.
+  - `dust` — visual disk usage tree (`du` replacement).
+  - `lazydocker` — TUI for Docker containers, logs, images, and volumes.
+  - `gh` — GitHub CLI (`gh auth login`, `gh pr checkout`, `gh repo clone`).
+  - `xh` — ergonomic HTTP/REST CLI client with colored JSON output.
+  - `satty` — Wayland screenshot annotation editor (pipe from `grim -g "$(slurp)" -t ppm - | satty -f -`).
+  - `mpv` / `imv` / `zathura` — lightweight keyboard-driven video, image, and PDF/EPUB viewers (with `mpv` VA-API hardware decoding and Stylix theming on `mpv` & `zathura`).
+  - `kdenlive` — non-linear video editor.
 
 ---
 
@@ -78,7 +91,7 @@ A concise cheat sheet covering the tools and system features configured in this 
 ### `stylix` — Unified Material Design 3 Theme (from Wallpaper)
 - **Config:** `modules/desktop/stylix.nix` (`wallpaper` + `matugen` MD3 generator, fonts, terminal opacity) + `home/desktop/stylix.nix` (target overrides)
 - **How to change colors:** update `wallpaper` (and optionally `matugenScheme`: `"scheme-tonal-spot"` or `"scheme-neutral"`) in `modules/desktop/stylix.nix` (remember `git add -N` for new files) and run `update`.
-- **Themed automatically:** Spotify (`spicetify`), Antigravity IDE (`Stylix` color theme extension in `home/programs/antigravity.nix`), KDE Plasma 6 & Qt apps (`kde`), GTK apps, Alacritty & Kitty (colors, font, and `opacity = 0.5`), Chromium, Plymouth boot splash, GRUB (32px HiDPI), MangoHud, Wofi, `yazi`, `btop`, `bat`, `fzf`, `starship`, `lazygit`.
+- **Themed automatically:** Spotify (`spicetify`), Antigravity IDE (`Stylix` color theme extension in `home/programs/antigravity.nix`), KDE Plasma 6 & Qt apps (`kde`), GTK apps, Alacritty & Kitty (colors, font, and `opacity = 0.5`), Chromium, Plymouth boot splash, GRUB (32px HiDPI), MangoHud, Wofi, `yazi`, `btop`, `bat`, `fzf`, `starship`, `lazygit`, `zellij`, `zathura`, `mpv`.
 - **Excluded targets (managed separately without conflicts):**
   - `nvchad` — `kanagawa` theme in `home/programs/nvchad.nix`.
 

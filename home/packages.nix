@@ -16,6 +16,9 @@
     python3Packages.pip
     android-tools
     distrobox
+    lazydocker
+    gh
+    xh
 
     # --- Browsers, Communication & Internet ---
     chromium
@@ -44,7 +47,9 @@
     # --- Media, Streaming & Recording ---
     vlc
     obs-studio
+    kdePackages.kdenlive
     stremio-linux-shell
+    imv
     ffmpeg
     gifski
     wl-screenrec
@@ -54,6 +59,7 @@
     tofi
     grim
     slurp
+    satty
     wl-clipboard
     tesseract
     imagemagick
@@ -63,6 +69,8 @@
 
     # --- CLI, System Monitoring & Terminal Fun ---
     nvtopPackages.amd
+    ripgrep
+    dust
     tree
     tldr
     cbonsai
