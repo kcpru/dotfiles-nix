@@ -55,4 +55,3 @@ in
   # KDE Plasma may rewrite mimeapps.list; force-overwrite during HM activation
   xdg.configFile."mimeapps.list".force = true;
 }
-

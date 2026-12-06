@@ -95,6 +95,12 @@ A concise cheat sheet covering the tools and system features configured in this 
 - **Excluded targets (managed separately without conflicts):**
   - `nvchad` — `kanagawa` theme in `home/programs/nvchad.nix`.
 
+### Hyprland & Caelestia Shell Keybinds
+- **Config:** `config/hypr/hyprland.lua` + `hypr-keybinds` helper in `home/desktop/hyprland.nix`
+- **Interactive cheat sheet:** press **`SUPER + F1`** or **`SUPER + /`** anytime inside Hyprland to open a live, searchable `wofi` list of every active shortcut.
+- **Caelestia panels:** `SUPER + D` (launcher), `SUPER + SHIFT + D` (dashboard), `SUPER + Escape` (session/power menu), `SUPER + N` (notifications sidebar), `SUPER + SHIFT + N` (Do Not Disturb), `SUPER + U` (utilities), `SUPER + G` (overview).
+- **Capture & clipboard:** `Print` / `SUPER + SHIFT + P` (area → `satty`), `SHIFT + Print` / `SUPER + CTRL + P` (area → clipboard), `SUPER + SHIFT + V` (clipboard history via `cliphist`), `SUPER + ALT + L` (lock via `hyprlock`).
+
 ### Declarative Firefox
 - **Config:** `modules/desktop/firefox.nix`
 - **What it does:** disables telemetry, Pocket, and sponsored tiles, enables AMD VA-API hardware video decoding, and installs **uBlock Origin**, **Dark Reader**, and **SponsorBlock** (`normal_installed` — can be toggled or removed anytime).

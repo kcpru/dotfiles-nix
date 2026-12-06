@@ -7,6 +7,90 @@ let
   hyprpolkitagentBin = pkgs.writeShellScriptBin "hyprpolkitagent" ''
     exec ${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent
   '';
+
+  # Interactive searchable Hyprland + Caelestia keybinds cheat sheet (reads live `hyprctl binds -j`)
+  hyprKeybindsPy = pkgs.writeText "hypr-keybinds.py" ''
+    import json
+    import sys
+
+    MODS = [
+        (64, "SUPER"),
+        (4, "CTRL"),
+        (8, "ALT"),
+        (1, "SHIFT"),
+    ]
+
+    KEY_LABELS = {
+        "slash": "/",
+        "mouse:272": "LMB",
+        "mouse:273": "RMB",
+        "mouse_down": "Scroll Down",
+        "mouse_up": "Scroll Up",
+        "XF86AudioRaiseVolume": "Vol +",
+        "XF86AudioLowerVolume": "Vol -",
+        "XF86AudioMute": "Mute",
+        "XF86AudioMicMute": "Mic Mute",
+        "XF86MonBrightnessUp": "Brightness +",
+        "XF86MonBrightnessDown": "Brightness -",
+        "XF86AudioNext": "Media Next",
+        "XF86AudioPrev": "Media Prev",
+        "XF86AudioPlay": "Media Play/Pause",
+        "XF86AudioPause": "Media Pause",
+    }
+
+
+    def fmt_combo(modmask, key):
+        parts = [name for bit, name in MODS if modmask & bit]
+        parts.append(KEY_LABELS.get(key, key))
+        return " + ".join(parts)
+
+
+    binds = json.load(sys.stdin)
+    rows = []
+    seen_ws_focus = False
+    seen_ws_move = False
+
+    for b in binds:
+        disp = b.get("dispatcher", "")
+        arg = b.get("arg", "")
+        desc = (b.get("description") or "").strip()
+        modmask = b.get("modmask", 0)
+        key = b.get("key", "")
+
+        # Collapse numbered workspace 1..10 binds into two clean summary rows
+        if disp == "workspace" and arg.isdigit():
+            if not seen_ws_focus:
+                seen_ws_focus = True
+                rows.append(("SUPER + 1..0", "Switch to workspace 1..10"))
+            continue
+        if disp == "movetoworkspace" and arg.isdigit():
+            if not seen_ws_move:
+                seen_ws_move = True
+                rows.append(("SUPER + SHIFT + 1..0", "Move active window to workspace 1..10"))
+            continue
+
+        combo = fmt_combo(modmask, key)
+        if not desc:
+            desc = f"{disp} {arg}".strip()
+        rows.append((combo, desc))
+
+    for combo, desc in rows:
+        print(f"{combo:<24}  {desc}")
+  '';
+
+  hyprKeybindsBin = pkgs.writeShellApplication {
+    name = "hypr-keybinds";
+    runtimeInputs = [
+      pkgs.python3
+      pkgs.wofi
+    ];
+    text = ''
+      hyprctl binds -j \
+        | python3 ${hyprKeybindsPy} \
+        | wofi --dmenu --insensitive --prompt "Keybinds" --width 820 --lines 18 --cache-file /dev/null >/dev/null \
+        || true
+    '';
+  };
 in
 {
   # Hyprland session lifecycle is managed by UWSM at the system level
@@ -17,6 +101,7 @@ in
     pkgs.hypridle
     pkgs.cliphist
     hyprpolkitagentBin
+    hyprKeybindsBin
   ];
 
   # Native Wayland lock screen (automatically themed by Stylix with MD3 palette + wallpaper)

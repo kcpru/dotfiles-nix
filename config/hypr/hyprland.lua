@@ -203,15 +203,27 @@ hl.device({
 
 local mainMod = "SUPER"
 
-hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + C", hl.dsp.window.close())
-hl.bind(mainMod .. " + M", hl.dsp.exit())
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browserNewTab))
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
-hl.bind(mainMod .. " + T", hl.dsp.layout("togglesplit"))
+-- Core applications & window management
+hl.bind(mainMod .. " + Q",     hl.dsp.exec_cmd(terminal),                      { description = "Open terminal (Alacritty)" })
+hl.bind(mainMod .. " + C",     hl.dsp.window.close(),                          { description = "Close active window" })
+hl.bind(mainMod .. " + M",     hl.dsp.exit(),                                  { description = "Exit Hyprland session" })
+hl.bind(mainMod .. " + E",     hl.dsp.exec_cmd(fileManager),                   { description = "Open file manager (Dolphin)" })
+hl.bind(mainMod .. " + B",     hl.dsp.exec_cmd(browserNewTab),                 { description = "Open new Firefox tab" })
+hl.bind(mainMod .. " + V",     hl.dsp.window.float({ action = "toggle" }),     { description = "Toggle floating window" })
+hl.bind(mainMod .. " + R",     hl.dsp.exec_cmd(menu),                          { description = "Open Tofi app launcher" })
+hl.bind(mainMod .. " + P",     hl.dsp.window.pseudo(),                         { description = "Toggle dwindle pseudotile" })
+hl.bind(mainMod .. " + T",     hl.dsp.layout("togglesplit"),                   { description = "Toggle split orientation" })
+hl.bind(mainMod .. " + F1",    hl.dsp.exec_cmd("hypr-keybinds"),               { description = "Show interactive keybinds cheat sheet" })
+hl.bind(mainMod .. " + slash", hl.dsp.exec_cmd("hypr-keybinds"),               { description = "Show interactive keybinds cheat sheet" })
+
+-- Caelestia Shell panels & controls
+hl.bind(mainMod .. " + D",         hl.dsp.global("caelestia:launcher"),        { description = "[Caelestia] Toggle launcher" })
+hl.bind(mainMod .. " + SHIFT + D", hl.dsp.global("caelestia:dashboard"),       { description = "[Caelestia] Toggle dashboard" })
+hl.bind(mainMod .. " + Escape",    hl.dsp.global("caelestia:session"),         { description = "[Caelestia] Toggle session / power menu" })
+hl.bind(mainMod .. " + N",         hl.dsp.global("caelestia:sidebar"),         { description = "[Caelestia] Toggle notifications sidebar" })
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.global("caelestia:toggleDnd"),       { description = "[Caelestia] Toggle Do Not Disturb" })
+hl.bind(mainMod .. " + U",         hl.dsp.global("caelestia:utilities"),       { description = "[Caelestia] Toggle utilities panel" })
+hl.bind(mainMod .. " + G",         hl.dsp.global("caelestia:showall"),         { description = "[Caelestia] Toggle overview (launcher + dashboard)" })
 
 -- Lock screen, clipboard history & screenshots
 local screenshotEdit = "sh -c 'mkdir -p ~/Pictures/Screenshots && grim -g \"$(slurp -d)\" -t ppm - | satty -f - --copy-command wl-copy --output-filename ~/Pictures/Screenshots/screenshot-%Y%m%d-%H%M%S.png'"
@@ -219,36 +231,32 @@ local screenshotClip = "sh -c 'grim -g \"$(slurp -d)\" - | wl-copy'"
 local screenshotFull = "sh -c 'mkdir -p ~/Pictures/Screenshots && grim -t ppm - | satty -f - --copy-command wl-copy --output-filename ~/Pictures/Screenshots/screenshot-%Y%m%d-%H%M%S.png'"
 local clipboardMenu  = "sh -c 'cliphist list | wofi --dmenu --prompt Clipboard | cliphist decode | wl-copy'"
 
-hl.bind(mainMod .. " + ALT + L",   hl.dsp.exec_cmd("loginctl lock-session"))
-hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(clipboardMenu))
-hl.bind("Print",                   hl.dsp.exec_cmd(screenshotEdit))
-hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(screenshotEdit))
-hl.bind("SHIFT + Print",           hl.dsp.exec_cmd(screenshotClip))
-hl.bind(mainMod .. " + CTRL + P",  hl.dsp.exec_cmd(screenshotClip))
-hl.bind("CTRL + Print",            hl.dsp.exec_cmd(screenshotFull))
-
--- Optional Caelestia shell global shortcuts (uncomment if desired):
--- hl.bind(mainMod .. " + D",      hl.dsp.global("caelestia:launcher"))
--- hl.bind(mainMod .. " + Escape", hl.dsp.global("caelestia:session"))
+hl.bind(mainMod .. " + ALT + L",   hl.dsp.exec_cmd("loginctl lock-session"),   { description = "Lock screen (hyprlock)" })
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(clipboardMenu),             { description = "Open clipboard history (cliphist)" })
+hl.bind("Print",                   hl.dsp.exec_cmd(screenshotEdit),            { description = "Screenshot area -> Satty editor" })
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(screenshotEdit),            { description = "Screenshot area -> Satty editor" })
+hl.bind("SHIFT + Print",           hl.dsp.exec_cmd(screenshotClip),            { description = "Screenshot area -> clipboard" })
+hl.bind(mainMod .. " + CTRL + P",  hl.dsp.exec_cmd(screenshotClip),            { description = "Screenshot area -> clipboard" })
+hl.bind("CTRL + Print",            hl.dsp.exec_cmd(screenshotFull),            { description = "Screenshot full screen -> Satty editor" })
 
 -- Move focus (Vim-style)
-hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + K", hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "down" }))
+hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }),               { description = "Focus window left" })
+hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }),              { description = "Focus window right" })
+hl.bind(mainMod .. " + K", hl.dsp.focus({ direction = "up" }),                 { description = "Focus window up" })
+hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "down" }),               { description = "Focus window down" })
 
 -- Resize active window
 local resizeStep = 50
-hl.bind(mainMod .. " + CTRL + H", hl.dsp.window.resize({ x = -resizeStep, y = 0 }), { repeating = true })
-hl.bind(mainMod .. " + CTRL + L", hl.dsp.window.resize({ x = resizeStep,  y = 0 }), { repeating = true })
-hl.bind(mainMod .. " + CTRL + K", hl.dsp.window.resize({ x = 0, y = -resizeStep }), { repeating = true })
-hl.bind(mainMod .. " + CTRL + J", hl.dsp.window.resize({ x = 0, y = resizeStep }),  { repeating = true })
+hl.bind(mainMod .. " + CTRL + H", hl.dsp.window.resize({ x = -resizeStep, y = 0 }), { repeating = true, description = "Resize window left (-50px)" })
+hl.bind(mainMod .. " + CTRL + L", hl.dsp.window.resize({ x = resizeStep,  y = 0 }), { repeating = true, description = "Resize window right (+50px)" })
+hl.bind(mainMod .. " + CTRL + K", hl.dsp.window.resize({ x = 0, y = -resizeStep }), { repeating = true, description = "Resize window up (-50px)" })
+hl.bind(mainMod .. " + CTRL + J", hl.dsp.window.resize({ x = 0, y = resizeStep }),  { repeating = true, description = "Resize window down (+50px)" })
 
 local resizeBigStep = 250
-hl.bind(mainMod .. " + SHIFT + H", hl.dsp.window.resize({ x = -resizeBigStep, y = 0 }), { repeating = true })
-hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.resize({ x = resizeBigStep,  y = 0 }), { repeating = true })
-hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.resize({ x = 0, y = -resizeBigStep }), { repeating = true })
-hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.resize({ x = 0, y = resizeBigStep }),  { repeating = true })
+hl.bind(mainMod .. " + SHIFT + H", hl.dsp.window.resize({ x = -resizeBigStep, y = 0 }), { repeating = true, description = "Resize window left (-250px)" })
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.resize({ x = resizeBigStep,  y = 0 }), { repeating = true, description = "Resize window right (+250px)" })
+hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.resize({ x = 0, y = -resizeBigStep }), { repeating = true, description = "Resize window up (-250px)" })
+hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.resize({ x = 0, y = resizeBigStep }),  { repeating = true, description = "Resize window down (+250px)" })
 
 -- Workspaces 1..10
 for i = 1, 10 do
@@ -258,26 +266,26 @@ for i = 1, 10 do
 end
 
 -- Special workspace (scratchpad)
-hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"),             { description = "Toggle scratchpad workspace" })
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }),  { description = "Move window to scratchpad" })
 
 -- Scroll through workspaces
-hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }),                 { description = "Next workspace" })
+hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }),                 { description = "Previous workspace" })
 
 -- Drag & resize windows with mouse
-hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
-hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
+hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true, description = "Drag window with mouse" })
+hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true, description = "Resize window with mouse" })
 
 -- Multimedia & brightness keys
-hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
-hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
+hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true, description = "Volume up (+5%)" })
+hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true, description = "Volume down (-5%)" })
+hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true, description = "Mute audio output" })
+hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true, description = "Mute microphone" })
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true, description = "Brightness up (+5%)" })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true, description = "Brightness down (-5%)" })
 
-hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true, description = "Next media track" })
+hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true, description = "Play / pause media" })
+hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true, description = "Play / pause media" })
+hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true, description = "Previous media track" })

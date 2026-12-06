@@ -11,4 +11,3 @@
   # Trust traffic arriving over the encrypted Tailscale interface
   networking.firewall.trustedInterfaces = [ "tailscale0" ];
 }
-
