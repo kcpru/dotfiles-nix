@@ -24,7 +24,8 @@
     webcord
     qbittorrent
 
-    # --- Productivity, Notes & Office ---
+    # --- Productivity, Security & Office ---
+    bitwarden-desktop
     obsidian
     anki
     libreoffice-qt
