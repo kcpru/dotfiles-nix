@@ -20,11 +20,13 @@
     # --- Browsers, Communication & Internet ---
     chromium
     discord
+    telegram-desktop
     webcord
     qbittorrent
 
     # --- Productivity, Notes & Office ---
     obsidian
+    anki
     libreoffice-qt
     hunspell
     hunspellDicts.pl_PL

@@ -9,6 +9,8 @@
     qt.enable = false;
     # Avoid unnecessary GNOME shell theme build
     gnome.enable = false;
+    # programs.anki symlinks prefs21.db read-only and breaks AnkiWeb login persistence
+    anki.enable = false;
   };
 
   # KDE's kde-gtk-config rewrites GTK rc/settings files on login; force-overwrite

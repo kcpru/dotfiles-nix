@@ -39,6 +39,5 @@
     kitty.enable = true;
     wofi.enable = true;
     mangohud.enable = true;
-    anki.enable = true;
   };
 }

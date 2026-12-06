@@ -75,10 +75,10 @@ A concise cheat sheet covering the tools and system features configured in this 
 
 ## 2. Theming & Declarative Apps
 
-### `stylix` — Unified Wallpaper-Driven Theme
-- **Config:** `modules/desktop/stylix.nix` (`stylix.image`, fonts, terminal opacity) + `home/desktop/stylix.nix` (target overrides)
-- **How to change colors:** point `stylix.image` in `modules/desktop/stylix.nix` to another wallpaper file in the repo (remember `git add -N` for new files) and run `update`.
-- **Themed automatically:** Spotify (`spicetify`), Antigravity IDE (`Stylix` color theme extension in `home/programs/antigravity.nix`), KDE Plasma 6 & Qt apps (`kde`), GTK apps, Alacritty & Kitty (colors, font, and `opacity = 0.5`), Chromium, Plymouth boot splash, GRUB (32px HiDPI), MangoHud, Wofi, Anki, `yazi`, `btop`, `bat`, `fzf`, `starship`, `lazygit`.
+### `stylix` — Unified Material Design 3 Theme (from Wallpaper)
+- **Config:** `modules/desktop/stylix.nix` (`wallpaper` + `matugen` MD3 generator, fonts, terminal opacity) + `home/desktop/stylix.nix` (target overrides)
+- **How to change colors:** update `wallpaper` (and optionally `matugenScheme`: `"scheme-tonal-spot"` or `"scheme-neutral"`) in `modules/desktop/stylix.nix` (remember `git add -N` for new files) and run `update`.
+- **Themed automatically:** Spotify (`spicetify`), Antigravity IDE (`Stylix` color theme extension in `home/programs/antigravity.nix`), KDE Plasma 6 & Qt apps (`kde`), GTK apps, Alacritty & Kitty (colors, font, and `opacity = 0.5`), Chromium, Plymouth boot splash, GRUB (32px HiDPI), MangoHud, Wofi, `yazi`, `btop`, `bat`, `fzf`, `starship`, `lazygit`.
 - **Excluded targets (managed separately without conflicts):**
   - `nvchad` — `kanagawa` theme in `home/programs/nvchad.nix`.
 
