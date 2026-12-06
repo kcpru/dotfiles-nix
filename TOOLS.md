@@ -91,7 +91,7 @@ A concise cheat sheet covering the tools and system features configured in this 
 ### `stylix` — Unified Material Design 3 Theme (from Wallpaper)
 - **Config:** `modules/desktop/stylix.nix` (`wallpaper` + `matugen` MD3 generator, fonts, terminal opacity) + `home/desktop/stylix.nix` (target overrides)
 - **How to change colors:** update `wallpaper` (and optionally `matugenScheme`: `"scheme-tonal-spot"` or `"scheme-neutral"`) in `modules/desktop/stylix.nix` (remember `git add -N` for new files) and run `update`.
-- **Themed automatically:** Spotify (`spicetify`), Antigravity IDE (`Stylix` color theme extension in `home/programs/antigravity.nix`), KDE Plasma 6 & Qt apps (`kde`), GTK apps, Alacritty & Kitty (colors, font, and `opacity = 0.5`), Chromium, Plymouth boot splash, GRUB (32px HiDPI), MangoHud, Wofi, `yazi`, `btop`, `bat`, `fzf`, `starship`, `lazygit`, `zellij`, `zathura`, `mpv`.
+- **Themed automatically:** Spotify (`spicetify`), Antigravity IDE (`Stylix` color theme extension in `home/programs/antigravity.nix`), KDE Plasma 6 & Qt apps (`kde`), GTK apps, Alacritty & Kitty (colors, font, and `opacity = 0.5`), Chromium, Plymouth boot splash, GRUB (32px HiDPI), Hyprland borders & `hyprlock`, MangoHud, Wofi, `yazi`, `btop`, `bat`, `fzf`, `starship`, `lazygit`, `zellij`, `zathura`, `mpv`.
 - **Excluded targets (managed separately without conflicts):**
   - `nvchad` — `kanagawa` theme in `home/programs/nvchad.nix`.
 
@@ -116,6 +116,16 @@ A concise cheat sheet covering the tools and system features configured in this 
 ---
 
 ## 3. Sync, Sharing & Containers
+
+### `tailscale` — Encrypted Mesh VPN (Remote Access from Phone / Outside LAN)
+- **Config:** `modules/services/tailscale.nix` (`tailscale0` trusted in firewall, UDP `41641` open)
+- **Usage:**
+  1. Sign in on this laptop (enable `--ssh` to access a shell without exposing OpenSSH on LAN):
+     ```bash
+     sudo tailscale up --ssh
+     ```
+  2. Install the **Tailscale** app on your phone and sign in to the same account.
+  3. Reach your laptop from anywhere via its MagicDNS hostname (`framenix`) or `100.x.y.z` Tailscale IP (e.g., SSH via Termius/Termux to `kcpru@framenix`, Syncthing, or local dev servers).
 
 ### `syncthing` — Cloud-Free Folder Sync (e.g. Obsidian ↔ Phone)
 - **Config:** `home/programs/syncthing.nix` + firewall ports in `modules/core/networking.nix` (`22000`, `21027`)

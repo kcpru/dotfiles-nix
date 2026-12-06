@@ -5,6 +5,7 @@
   imports = [
     ./docker.nix
     ./ssh.nix
+    ./tailscale.nix
     ./virtualbox.nix
   ];
 }

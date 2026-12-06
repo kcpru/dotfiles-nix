@@ -98,7 +98,7 @@ in
         edit = "sudo -e";
         update = "nh os switch ~/framenix";
         preview = "nh os test ~/framenix";
-        check = "nix flake check ~/framenix";
+        check = "nix eval --raw ~/framenix#nixosConfigurations.framenix.config.system.build.toplevel.drvPath && echo";
         fmt = "nix fmt ~/framenix";
 
         # Modern replacements (eza / bat)
