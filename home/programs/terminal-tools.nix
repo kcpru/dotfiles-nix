@@ -36,7 +36,6 @@
     # System monitors, terminals & apps (managed via HM so Stylix themes them)
     btop.enable = true;
     fastfetch.enable = true;
-    kitty.enable = true;
     wofi.enable = true;
     mangohud.enable = true;
     zellij.enable = true;

@@ -55,17 +55,11 @@
     wl-screenrec
     mpvpaper
 
-    # --- Hyprland / Wayland Launchers & Utilities ---
-    tofi
+    # --- Hyprland / Wayland Utilities ---
     grim
     slurp
     satty
     wl-clipboard
-    tesseract
-    imagemagick
-    zbar
-    translate-shell
-    zenity
 
     # --- CLI, System Monitoring & Terminal Fun ---
     nvtopPackages.amd
