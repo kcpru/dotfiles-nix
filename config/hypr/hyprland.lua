@@ -35,7 +35,6 @@ hl.monitor({
 
 local terminal      = "alacritty"
 local fileManager   = "dolphin"
-local menu          = "tofi-drun -c ~/.config/tofi/configA --drun-launch=true"
 local browserNewTab = "firefox --new-tab --url about:newtab"
 
 -------------------
@@ -43,7 +42,6 @@ local browserNewTab = "firefox --new-tab --url about:newtab"
 -------------------
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("hyprpaper")
     hl.exec_cmd("caelestia-shell")
     hl.exec_cmd("hyprpolkitagent")
     hl.exec_cmd("hypridle")
@@ -142,10 +140,10 @@ hl.config({
     },
 })
 
--- Blur for launcher layer
+-- Blur for Wofi overlays (clipboard history & interactive keybinds cheat sheet)
 hl.layer_rule({
-    name        = "blur-launcher",
-    match       = { namespace = "launcher" },
+    name        = "blur-wofi",
+    match       = { namespace = "wofi" },
     blur        = true,
     blur_popups = true,
 })
@@ -192,11 +190,6 @@ hl.gesture({
     action    = "workspace",
 })
 
-hl.device({
-    name        = "epic-mouse-v1",
-    sensitivity = -0.5,
-})
-
 ---------------------
 ---- KEYBINDINGS ----
 ---------------------
@@ -210,7 +203,6 @@ hl.bind(mainMod .. " + M",     hl.dsp.exit(),                                  {
 hl.bind(mainMod .. " + E",     hl.dsp.exec_cmd(fileManager),                   { description = "Open file manager (Dolphin)" })
 hl.bind(mainMod .. " + B",     hl.dsp.exec_cmd(browserNewTab),                 { description = "Open new Firefox tab" })
 hl.bind(mainMod .. " + V",     hl.dsp.window.float({ action = "toggle" }),     { description = "Toggle floating window" })
-hl.bind(mainMod .. " + R",     hl.dsp.exec_cmd(menu),                          { description = "Open Tofi app launcher" })
 hl.bind(mainMod .. " + P",     hl.dsp.window.pseudo(),                         { description = "Toggle dwindle pseudotile" })
 hl.bind(mainMod .. " + T",     hl.dsp.layout("togglesplit"),                   { description = "Toggle split orientation" })
 hl.bind(mainMod .. " + F1",    hl.dsp.exec_cmd("hypr-keybinds"),               { description = "Show interactive keybinds cheat sheet" })
@@ -247,16 +239,16 @@ hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "down" }),               {
 
 -- Resize active window
 local resizeStep = 50
-hl.bind(mainMod .. " + CTRL + H", hl.dsp.window.resize({ x = -resizeStep, y = 0 }), { repeating = true, description = "Resize window left (-50px)" })
-hl.bind(mainMod .. " + CTRL + L", hl.dsp.window.resize({ x = resizeStep,  y = 0 }), { repeating = true, description = "Resize window right (+50px)" })
-hl.bind(mainMod .. " + CTRL + K", hl.dsp.window.resize({ x = 0, y = -resizeStep }), { repeating = true, description = "Resize window up (-50px)" })
-hl.bind(mainMod .. " + CTRL + J", hl.dsp.window.resize({ x = 0, y = resizeStep }),  { repeating = true, description = "Resize window down (+50px)" })
+hl.bind(mainMod .. " + CTRL + H", hl.dsp.window.resize({ x = -resizeStep, y = 0, relative = true }), { repeating = true, description = "Resize window left (-50px)" })
+hl.bind(mainMod .. " + CTRL + L", hl.dsp.window.resize({ x = resizeStep,  y = 0, relative = true }), { repeating = true, description = "Resize window right (+50px)" })
+hl.bind(mainMod .. " + CTRL + K", hl.dsp.window.resize({ x = 0, y = -resizeStep, relative = true }), { repeating = true, description = "Resize window up (-50px)" })
+hl.bind(mainMod .. " + CTRL + J", hl.dsp.window.resize({ x = 0, y = resizeStep,  relative = true }), { repeating = true, description = "Resize window down (+50px)" })
 
 local resizeBigStep = 250
-hl.bind(mainMod .. " + SHIFT + H", hl.dsp.window.resize({ x = -resizeBigStep, y = 0 }), { repeating = true, description = "Resize window left (-250px)" })
-hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.resize({ x = resizeBigStep,  y = 0 }), { repeating = true, description = "Resize window right (+250px)" })
-hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.resize({ x = 0, y = -resizeBigStep }), { repeating = true, description = "Resize window up (-250px)" })
-hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.resize({ x = 0, y = resizeBigStep }),  { repeating = true, description = "Resize window down (+250px)" })
+hl.bind(mainMod .. " + SHIFT + H", hl.dsp.window.resize({ x = -resizeBigStep, y = 0, relative = true }), { repeating = true, description = "Resize window left (-250px)" })
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.resize({ x = resizeBigStep,  y = 0, relative = true }), { repeating = true, description = "Resize window right (+250px)" })
+hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.resize({ x = 0, y = -resizeBigStep, relative = true }), { repeating = true, description = "Resize window up (-250px)" })
+hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.resize({ x = 0, y = resizeBigStep,  relative = true }), { repeating = true, description = "Resize window down (+250px)" })
 
 -- Workspaces 1..10
 for i = 1, 10 do

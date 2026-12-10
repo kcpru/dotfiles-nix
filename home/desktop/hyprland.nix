@@ -1,4 +1,4 @@
-# Hyprland & Tofi user configuration, Stylix border colors, hyprlock, hypridle, polkit & clipboard
+# Hyprland user configuration, Stylix border colors, hyprlock, hypridle, polkit & clipboard
 { config, pkgs, ... }:
 
 let
@@ -120,7 +120,6 @@ in
       source = ../../config/hypr;
       recursive = true;
     };
-    ".config/tofi".source = ../../config/tofi;
   };
 
   xdg.configFile = {
