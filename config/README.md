@@ -3,8 +3,7 @@
 Raw, non-Nix configuration files symlinked directly into `~/.config/` by Home Manager (`home/desktop/hyprland.nix`).
 
 ## What goes here
-- `hypr/` — Hyprland (`hyprland.lua`), Hyprpaper (`hyprpaper.conf`), and wallpaper assets (`wp.jpg`).
-- `tofi/` — Tofi launcher themes/configs (`configA`, `configV`).
+- `hypr/` — Hyprland (`hyprland.lua`) and wallpaper assets (`wp.jpg`).
 
 ## What does NOT go here
 - Nix modules (`.nix` files belong in `modules/` or `home/`).

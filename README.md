@@ -21,12 +21,11 @@ framenix/
 │   └── packages.nix                  # Minimal core system utilities
 ├── home/                             # Home Manager modules (user kcpru)
 │   ├── kcpru.nix                     # User entry point
-│   ├── desktop/                      # cursor (ModernXP2), Hyprland/Tofi configs, Caelestia, plasma-manager, Stylix
+│   ├── desktop/                      # cursor (ModernXP2), Hyprland configs, Caelestia, MIME, plasma-manager, Stylix
 │   ├── programs/                     # Alacritty, NvChad, Zsh+Starship+Git/Delta, TUI tools, Syncthing, Spicetify
 │   └── packages.nix                  # Categorized user applications
 └── config/                           # Raw config files symlinked to ~/.config
-    ├── hypr/                         # Hyprland + Hyprpaper
-    └── tofi/                         # Tofi launcher themes
+    └── hypr/                         # Hyprland config & wallpaper assets
 ```
 
 ## Useful Commands (Zsh Aliases)
@@ -35,7 +34,7 @@ framenix/
 | :--- | :--- | :--- |
 | `update` | `nh os switch` | Build and activate the new configuration (with package diff) |
 | `preview` | `nh os test` | Test the configuration without adding a bootloader entry |
-| `check` | `nix flake check ~/framenix` | Validate the flake |
+| `check` | `nix eval --raw ...drvPath` | Validate NixOS + Home Manager evaluation |
 | `fmt` | `nix fmt ~/framenix` | Format all `.nix` files (`nixfmt-tree`) |
 
 > [!NOTE]

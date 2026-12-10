@@ -91,7 +91,7 @@ A concise cheat sheet covering the tools and system features configured in this 
 ### `stylix` — Unified Material Design 3 Theme (from Wallpaper)
 - **Config:** `modules/desktop/stylix.nix` (`wallpaper` + `matugen` MD3 generator, fonts, terminal opacity) + `home/desktop/stylix.nix` (target overrides)
 - **How to change colors:** update `wallpaper` (and optionally `matugenScheme`: `"scheme-tonal-spot"` or `"scheme-neutral"`) in `modules/desktop/stylix.nix` (remember `git add -N` for new files) and run `update`.
-- **Themed automatically:** Spotify (`spicetify`), Antigravity IDE (`Stylix` color theme extension in `home/programs/antigravity.nix`), KDE Plasma 6 & Qt apps (`kde`), GTK apps, Alacritty & Kitty (colors, font, and `opacity = 0.5`), Chromium, Plymouth boot splash, GRUB (32px HiDPI), Hyprland borders & `hyprlock`, MangoHud, Wofi, `yazi`, `btop`, `bat`, `fzf`, `starship`, `lazygit`, `zellij`, `zathura`, `mpv`.
+- **Themed automatically:** Spotify (`spicetify`), Antigravity IDE (`Stylix` color theme extension in `home/programs/antigravity.nix`), KDE Plasma 6 & Qt apps (`kde`), GTK apps, Alacritty (colors, font, and `opacity = 0.5`), Chromium, Plymouth boot splash, GRUB (32px HiDPI), Hyprland borders & `hyprlock`, MangoHud, Wofi, `yazi`, `btop`, `bat`, `fzf`, `starship`, `lazygit`, `zellij`, `zathura`, `mpv`.
 - **Excluded targets (managed separately without conflicts):**
   - `nvchad` — `kanagawa` theme in `home/programs/nvchad.nix`.
 
