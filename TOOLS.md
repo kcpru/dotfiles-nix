@@ -133,6 +133,14 @@ A concise cheat sheet covering the tools and system features configured in this 
   2. Install the **Tailscale** app on your phone and sign in to the same account.
   3. Reach your laptop from anywhere via its MagicDNS hostname (`framenix`) or `100.x.y.z` Tailscale IP (e.g., SSH via Termius/Termux to `kcpru@framenix`, Syncthing, or local dev servers).
 
+### `sunshine` + Moonlight — Low-Latency Desktop & Game Streaming (LAN + Tailscale)
+- **Config:** `modules/services/sunshine.nix` (`capSysAdmin = true` for Wayland KMS capture, `autoStart = true`, works over LAN and `tailscale0`)
+- **Setup & Usage:**
+  1. Open **`https://localhost:47990`** on the laptop to create your Sunshine Web UI credentials.
+  2. In **Moonlight** on your phone, tap **+** and enter the laptop's Tailscale IP (`tailscale ip -4`) or MagicDNS name (`framenix`) — on home Wi-Fi it also auto-discovers via Avahi.
+  3. Tap the host in Moonlight to generate a 4-digit PIN, then enter it under **PIN** in the Sunshine Web UI (`https://localhost:47990`).
+  4. Tip for AMD GPU: in Sunshine Web UI → Configuration → Audio/Video / AMD VA-API, keep hardware encoding (`vaapi`) enabled for low latency and low CPU usage.
+
 ### `syncthing` — Cloud-Free Folder Sync (e.g. Obsidian ↔ Phone)
 - **Config:** `home/programs/syncthing.nix` + firewall ports in `modules/core/networking.nix` (`22000`, `21027`)
 - **Usage:**
